@@ -1,7 +1,7 @@
 // ブラウザーから直接聞けない物だけの中継。動画の本体は通さない。
 const LIMIT = 30;
 const TIMEOUT = 9500;
-const UA = 'ClipCollection/1.0.0';
+const UA = 'ClipCollection/1.0.1';
 
 class Refused extends Error {}
 

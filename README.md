@@ -1,4 +1,4 @@
-# Clip Collection（iPhone版） by Urushihara v1.0.0
+# Clip Collection（iPhone版） by Urushihara v1.0.1
 
 iPhoneのホーム画面に入れて使うWeb版です。
 

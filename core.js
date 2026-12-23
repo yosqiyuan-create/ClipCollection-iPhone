@@ -1,5 +1,5 @@
 // 画面に触らない決まりごと（種類分け・重なり・並べ方・字幕の読み取り）
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const MEDIA = {
   tiktok: 'TikTok', reddit: 'Reddit', youtube: 'YouTube', x: 'X', instagram: 'Instagram',
   dailymotion: 'Dailymotion', vimeo: 'Vimeo', niconico: 'ニコニコ',

@@ -1,4 +1,4 @@
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const SHELL = `clip-shell-${VERSION}`;
 const FILES = ['./', 'style.css', 'app.js', 'core.js', 'store.js', 'sources.js', 'translate.js', 'player.js', 'speech.js', 'mic.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/vimeo-player.js'];
 

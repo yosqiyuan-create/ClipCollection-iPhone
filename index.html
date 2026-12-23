@@ -17,9 +17,9 @@
 </head>
 <body>
 <header>
-  <h1>Clip Collection <small>by Urushihara v1.0.0</small></h1>
+  <h1>Clip Collection <small>by Urushihara v1.0.1</small></h1>
   <button id="errors" class="plain warn" hidden>エラー</button>
-  <button id="update" class="plain">更新</button>
+  <button id="update">更新</button>
   <button id="settings" class="plain">設定</button>
 </header>
 
@@ -40,11 +40,11 @@
   <button type="submit">検索</button>
   <button type="button" id="save" hidden>保存</button>
 </form>
-<nav id="saved" aria-label="保存した検索" hidden></nav>
-<div id="filters" hidden>
+<div id="filters">
   <div id="regions" class="segments" role="group" aria-label="地域"></div>
   <div id="media" class="chips" role="group" aria-label="媒体"></div>
 </div>
+<nav id="saved" aria-label="保存した検索" hidden></nav>
 <main id="scroll">
   <p id="status" role="status"></p>
   <ul id="list"></ul>
@@ -59,7 +59,7 @@
   <div class="bar"><h2>設定</h2><button data-close>閉じる</button></div>
   <div class="help">
     <h3>保存した検索</h3>
-    <p>検索した後に「保存」を押すと、検索らんの下に並びます。×で消せます。</p>
+    <p>検索した後に「保存」を押すと、媒体の切り替えの下に並びます。×で消せます。</p>
     <h3>翻訳</h3>
     <p>題名と説明は、いつも日本語に訳して出します。訳せない時は元の言葉のまま出します。</p>
     <p>再生画面の「翻訳オン」は、字幕がある動画ではその字幕を日本語にします。字幕がない動画では、iPhoneのマイクで動画の音を聞き取り、端末の中で文字にして日本語にします。音声は端末の外へ出ません。イヤホンを使うと聞き取れません。</p>

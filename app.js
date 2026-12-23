@@ -95,8 +95,9 @@ async function search(q) {
   $('q').blur();
   $('list').replaceChildren();
   $('scroll').scrollTop = 0;
-  $('filters').hidden = false;
+  document.body.classList.add('searched');
   chrome();
+  showChosen();
   status();
   const en = await toEnglish(q);
   if (mine !== run) return;
@@ -150,6 +151,11 @@ function translationButton() {
 $('translation').onclick = () => { setSetting('translation', !settings.translation); translationButton(); captionsChanged(); };
 
 /* 上の操作 */
+// 検索後は媒体が横1列になるので、選んだ物が見える所まで寄せる。
+function showChosen() {
+  const b = $('media').querySelector('[aria-pressed=true]');
+  if (b) $('media').scrollLeft = b.offsetLeft - ($('media').clientWidth - b.offsetWidth) / 2;
+}
 function choices(box, options, key, changed) {
   $(box).replaceChildren(...Object.entries(options).map(([value, text]) => {
     const b = el('button', { type: 'button', textContent: text, onclick: () => {
@@ -161,6 +167,7 @@ function choices(box, options, key, changed) {
     b.setAttribute('aria-pressed', settings[key] === value);
     return b;
   }));
+  showChosen();
 }
 function chrome() {
   $('save').hidden = !run || saved.includes(run.q);
