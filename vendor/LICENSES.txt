@@ -1,0 +1,2 @@
+@huggingface/transformers (Apache-2.0), onnxruntime-web (MIT), @vimeo/player (MIT)
+Whisper tiny (OpenAI, Apache-2.0 / onnx-community) は初回だけ huggingface.co から端末へ読み込みます。

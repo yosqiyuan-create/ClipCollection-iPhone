@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clip Collection</title>
+<meta name="theme-color" content="#14171c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Clip Collection">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Clip Collection <small>by Urushihara v1.0.0</small></h1>
+  <button id="errors" class="plain warn" hidden>エラー</button>
+  <button id="update" class="plain">更新</button>
+  <button id="settings" class="plain">設定</button>
+</header>
+
+<section id="player" hidden aria-label="再生">
+  <div id="stage"><div id="frame"></div><p id="caption" aria-live="off"></p></div>
+  <div id="now">
+    <div class="controls">
+      <button id="translation" aria-pressed="false">翻訳オフ</button>
+      <a id="origin" target="_blank" rel="noopener">元の場所</a>
+      <button id="close">閉じる</button>
+    </div>
+    <details><summary id="now-title"></summary><p id="now-original"></p><p id="now-description"></p></details>
+  </div>
+</section>
+
+<form id="search" role="search">
+  <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" maxlength="100" aria-label="検索の言葉">
+  <button type="submit">検索</button>
+  <button type="button" id="save" hidden>保存</button>
+</form>
+<nav id="saved" aria-label="保存した検索" hidden></nav>
+<div id="filters" hidden>
+  <div id="regions" class="segments" role="group" aria-label="地域"></div>
+  <div id="media" class="chips" role="group" aria-label="媒体"></div>
+</div>
+<main id="scroll">
+  <p id="status" role="status"></p>
+  <ul id="list"></ul>
+</main>
+
+<dialog id="error-dialog" aria-label="エラー">
+  <div class="bar"><h2>エラー</h2><button id="copy">全文をコピー</button><button data-close>閉じる</button></div>
+  <pre id="log"></pre>
+</dialog>
+
+<dialog id="settings-dialog" aria-label="設定">
+  <div class="bar"><h2>設定</h2><button data-close>閉じる</button></div>
+  <div class="help">
+    <h3>保存した検索</h3>
+    <p>検索した後に「保存」を押すと、検索らんの下に並びます。×で消せます。</p>
+    <h3>翻訳</h3>
+    <p>題名と説明は、いつも日本語に訳して出します。訳せない時は元の言葉のまま出します。</p>
+    <p>再生画面の「翻訳オン」は、字幕がある動画ではその字幕を日本語にします。字幕がない動画では、iPhoneのマイクで動画の音を聞き取り、端末の中で文字にして日本語にします。音声は端末の外へ出ません。イヤホンを使うと聞き取れません。</p>
+    <p>音声認識の部品は、初めて使う時だけ約41MBを読み込みます。</p>
+    <h3>検索できる媒体</h3>
+    <p>Dailymotionとニコニコは、そのまま検索できます。YouTubeとVimeoは、それぞれの公式の無料キーを下に入れると検索に加わります。キーはこの端末の中だけに残ります。</p>
+    <p><label for="youtube-key">YouTubeのAPIキー</label><input id="youtube-key" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+    <p><label for="vimeo-token">Vimeoのアクセストークン</label><input id="vimeo-token" autocomplete="off" autocapitalize="off" spellcheck="false"></p>
+    <p>TikTok、Reddit、X、Instagramは、無料で使える公式の検索がないため、今は動画が出ません。</p>
+    <h3>一覧に出ない動画</h3>
+    <p>対談、解説、ニュースなどは、題名・説明・タグの言葉で見分けて外しています。言葉に手がかりがない物は残ることがあります。</p>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
